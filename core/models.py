@@ -12,3 +12,6 @@ class Usuario(AbstractUser):
         STOCK = "stock", "Stock y compras"
 
     rol = models.CharField(max_length=10, choices=Rol.choices, default=Rol.CAJERO)
+
+class Arranque(models.Model):
+    fecha = models.DateTimeField(auto_now_add=True)

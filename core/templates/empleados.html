@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Empleados</h1>
+<a href="{% url 'empleado_nuevo' %}">Nuevo empleado</a>
+<ul>
+  {% for e in empleados %}
+  <li><a href="{% url 'empleado_editar' e.pk %}">{{ e.username }}</a>
+      ({{ e.get_rol_display }}){% if not e.is_active %} - inactivo{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endblock %}
